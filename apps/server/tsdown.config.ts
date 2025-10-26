@@ -5,5 +5,5 @@ export default defineConfig({
 	format: "esm",
 	outDir: "./dist",
 	clean: true,
-	noExternal: [/@shopping-list-v2\/.*/],
+	noExternal: [/@shopping-list\/.*/],
 });

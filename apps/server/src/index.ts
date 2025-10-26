@@ -1,10 +1,13 @@
 import "dotenv/config";
-import { Elysia } from "elysia";
 import { cors } from "@elysiajs/cors";
-import { createContext } from "@shopping-list-v2/api/context";
-import { appRouter } from "@shopping-list-v2/api/routers/index";
+import { openapi } from "@elysiajs/openapi";
+import { createContext } from "@shopping-list/api/context";
+import { appRouter } from "@shopping-list/api/routers/index";
+import { auth } from "@shopping-list/auth";
 import { fetchRequestHandler } from "@trpc/server/adapters/fetch";
-import { auth } from "@shopping-list-v2/auth";
+import { Elysia } from "elysia";
+import { betterAuthPlugin, OpenAPI } from "./http/plugins/better-auth";
+import { householdsRoute } from "./routes/households";
 
 const app = new Elysia()
 	.use(
@@ -15,6 +18,20 @@ const app = new Elysia()
 			credentials: true,
 		}),
 	)
+	.use(
+		openapi({
+			documentation: {
+				// info: { version: "0.0.1", title: "Shopping List App" },
+				components: await OpenAPI.components,
+				paths: await OpenAPI.getPaths(),
+			},
+			// mapJsonSchema: {
+			//   zod: z.toJSONSchema,
+			// },
+		}),
+	)
+	.use(betterAuthPlugin)
+	.use(householdsRoute)
 	.all("/api/auth/*", async (context) => {
 		const { request, status } = context;
 		if (["POST", "GET"].includes(request.method)) {
@@ -35,3 +52,7 @@ const app = new Elysia()
 	.listen(3000, () => {
 		console.log("Server is running on http://localhost:3000");
 	});
+
+console.log(
+	`🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`,
+);

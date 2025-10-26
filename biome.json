@@ -31,11 +31,17 @@
 		"enabled": true,
 		"indentStyle": "tab"
 	},
+	"css": {
+		"parser": { "tailwindDirectives": true }
+	},
 	"assist": { "actions": { "source": { "organizeImports": "on" } } },
 	"linter": {
 		"enabled": true,
 		"rules": {
 			"recommended": true,
+			"suspicious": {
+				"noUnknownAtRules": "off"
+			},
 			"correctness": {
 				"useExhaustiveDependencies": "info"
 			},

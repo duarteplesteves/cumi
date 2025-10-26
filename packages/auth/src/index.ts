@@ -1,25 +1,63 @@
-import { expo } from '@better-auth/expo';
-import { betterAuth, type BetterAuthOptions } from "better-auth";
+import { expo } from "@better-auth/expo";
+import { db } from "@shopping-list/db";
+import { MagicLinkEmail, sendEmail } from "@shopping-list/email";
+import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { db } from "@shopping-list-v2/db";
-import * as schema from "@shopping-list-v2/db/schema/auth";
+import { magicLink, openAPI } from "better-auth/plugins";
 
-export const auth = betterAuth<BetterAuthOptions>({
+export const auth = betterAuth({
 	database: drizzleAdapter(db, {
 		provider: "pg",
-
-		schema: schema,
+		usePlural: true,
 	}),
+	plugins: [
+		openAPI(),
+		magicLink({
+			sendMagicLink: async ({ email, url }) => {
+				await sendEmail({
+					to: email,
+					subject: "Sign in to Shopping List",
+					template: MagicLinkEmail({
+						magicLink: url,
+						email,
+					}),
+				});
+			},
+		}),
+		expo(),
+	],
 	trustedOrigins: [process.env.CORS_ORIGIN || "", "mybettertapp://", "exp://"],
 	emailAndPassword: {
 		enabled: true,
+		autoSignIn: true,
+		password: {
+			hash: (password: string) => Bun.password.hash(password),
+			verify: ({ hash, password }) => Bun.password.verify(password, hash),
+		},
+	},
+	socialProviders: {
+		google: {
+			clientId: process.env.GOOGLE_CLIENT_ID as string,
+			clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
+			accessType: "offline",
+			prompt: "select_account consent",
+		},
+	},
+	session: {
+		expiresIn: 60 * 60 * 24 * 7, // 7 days
+		cookieCache: {
+			enabled: true,
+			maxAge: 5 * 60, // 5 minutes
+		},
 	},
 	advanced: {
+		database: {
+			generateId: false,
+		},
 		defaultCookieAttributes: {
 			sameSite: "none",
 			secure: true,
 			httpOnly: true,
 		},
 	},
-  plugins: [expo()]
 });

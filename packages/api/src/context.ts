@@ -1,5 +1,5 @@
+import { auth } from "@shopping-list/auth";
 import type { Context as ElysiaContext } from "elysia";
-import { auth } from "@shopping-list-v2/auth";
 
 export type CreateContextOptions = {
 	context: ElysiaContext;

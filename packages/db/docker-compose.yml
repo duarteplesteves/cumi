@@ -1,17 +1,17 @@
-name: shopping-list-v2
+name: shopping-list
 
 services:
   postgres:
     image: postgres
-    container_name: shopping-list-v2-postgres
+    container_name: shopping-list-postgres
     environment:
-      POSTGRES_DB: shopping-list-v2
+      POSTGRES_DB: shopping-list
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: password
     ports:
       - "5432:5432"
     volumes:
-      - shopping-list-v2_postgres_data:/var/lib/postgresql/data
+      - shopping-list_postgres_data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 10s
@@ -20,4 +20,4 @@ services:
     restart: unless-stopped
 
 volumes:
-  shopping-list-v2_postgres_data:
+  shopping-list_postgres_data:

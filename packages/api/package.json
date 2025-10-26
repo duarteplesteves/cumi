@@ -1,32 +1,32 @@
 {
-  "name": "@shopping-list-v2/api",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "default": "./src/index.ts"
-    },
-    "./*": {
-      "types": "./dist/*.d.ts",
-      "default": "./src/*.ts"
-    }
-  },
-  "type": "module",
-  "scripts": {
-    "build": "tsdown"
-  },
-  "devDependencies": {
-    "tsdown": "catalog:"
-  },
-  "peerDependencies": {
-    "typescript": "^5"
-  },
-  "dependencies": {
-    "@trpc/server": "catalog:",
-    "@trpc/client": "catalog:",
-    "elysia": "catalog:",
-    "dotenv": "catalog:",
-    "zod": "catalog:",
-    "@shopping-list-v2/auth": "workspace:*",
-    "@shopping-list-v2/db": "workspace:*"
-  }
+	"name": "@shopping-list/api",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./src/index.ts"
+		},
+		"./*": {
+			"types": "./dist/*.d.ts",
+			"default": "./src/*.ts"
+		}
+	},
+	"type": "module",
+	"scripts": {
+		"build": "tsdown"
+	},
+	"devDependencies": {
+		"tsdown": "catalog:"
+	},
+	"peerDependencies": {
+		"typescript": "^5"
+	},
+	"dependencies": {
+		"@trpc/server": "catalog:",
+		"@trpc/client": "catalog:",
+		"elysia": "catalog:",
+		"dotenv": "catalog:",
+		"zod": "catalog:",
+		"@shopping-list/auth": "workspace:*",
+		"@shopping-list/db": "workspace:*"
+	}
 }

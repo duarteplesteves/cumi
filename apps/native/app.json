@@ -1,7 +1,7 @@
 {
 	"expo": {
-		"name": "shopping-list-v2",
-		"slug": "shopping-list-v2",
+		"name": "shopping-list",
+		"slug": "shopping-list",
 		"version": "1.0.0",
 		"orientation": "portrait",
 		"icon": "./assets/images/icon.png",

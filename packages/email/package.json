@@ -1,0 +1,32 @@
+{
+	"name": "@shopping-list/email",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./src/index.ts"
+		},
+		"./*": {
+			"types": "./dist/*.d.ts",
+			"default": "./src/*.ts"
+		}
+	},
+	"type": "module",
+	"scripts": {
+		"build": "tsdown",
+		"dev": "email dev",
+		"export": "email export"
+	},
+	"devDependencies": {
+		"tsdown": "catalog:",
+		"react-email": "^4.3.2"
+	},
+	"peerDependencies": {
+		"typescript": "^5"
+	},
+	"dependencies": {
+		"@react-email/components": "^0.5.7",
+		"react": "19.1.0",
+		"resend": "^6.2.2",
+		"dotenv": "catalog:"
+	}
+}
