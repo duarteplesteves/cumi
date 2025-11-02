@@ -3,6 +3,10 @@ import { createAuthClient } from "better-auth/react";
 import Constants from "expo-constants";
 import * as SecureStore from "expo-secure-store";
 
+// const { manifest } = Constants;
+
+// const uri = `http://${manifest.debuggerHost.split(':').shift()}:3000`;
+
 export const authClient = createAuthClient({
 	baseURL: process.env.EXPO_PUBLIC_SERVER_URL,
 	plugins: [

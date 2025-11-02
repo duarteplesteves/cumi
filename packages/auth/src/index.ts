@@ -26,7 +26,12 @@ export const auth = betterAuth({
 		}),
 		expo(),
 	],
-	trustedOrigins: [process.env.CORS_ORIGIN || "", "mybettertapp://", "exp://"],
+	trustedOrigins: [
+		process.env.CORS_ORIGIN || "",
+		"mybettertapp://",
+		"exp://",
+		"shopping-list://",
+	],
 	emailAndPassword: {
 		enabled: true,
 		autoSignIn: true,

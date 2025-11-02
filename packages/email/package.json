@@ -13,7 +13,6 @@
 	"type": "module",
 	"scripts": {
 		"build": "tsdown",
-		"dev": "email dev",
 		"export": "email export"
 	},
 	"devDependencies": {

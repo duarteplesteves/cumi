@@ -5,13 +5,14 @@ import {
 	ThemeProvider,
 } from "@react-navigation/native";
 import { QueryClientProvider } from "@tanstack/react-query";
-import { Stack } from "expo-router";
+import { Stack, useRouter, useSegments } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "../global.css";
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { Platform } from "react-native";
 import { setAndroidNavigationBar } from "@/lib/android-navigation-bar";
+import { authClient } from "@/lib/auth-client";
 import { NAV_THEME } from "@/lib/constants";
 import { useColorScheme } from "@/lib/use-color-scheme";
 import { queryClient } from "@/utils/trpc";
@@ -28,6 +29,37 @@ const DARK_THEME: Theme = {
 export const unstable_settings = {
 	initialRouteName: "(drawer)",
 };
+
+function RootNavigator() {
+	const segments = useSegments();
+	const router = useRouter();
+	const { data: session, isPending } = authClient.useSession();
+
+	useEffect(() => {
+		if (isPending) return;
+
+		const inAuthGroup = segments[0] === "(auth)";
+
+		if (!session && !inAuthGroup) {
+			// User is not signed in and not in auth group, redirect to login
+			router.replace("/(auth)/login");
+		} else if (session && inAuthGroup) {
+			// User is signed in but still in auth group, redirect to main app
+			router.replace("/(drawer)");
+		}
+	}, [session, segments, isPending]);
+
+	return (
+		<Stack>
+			<Stack.Screen name="(auth)" options={{ headerShown: false }} />
+			<Stack.Screen name="(drawer)" options={{ headerShown: false }} />
+			<Stack.Screen
+				name="modal"
+				options={{ title: "Modal", presentation: "modal" }}
+			/>
+		</Stack>
+	);
+}
 
 export default function RootLayout() {
 	const hasMounted = useRef(false);
@@ -55,13 +87,7 @@ export default function RootLayout() {
 			<ThemeProvider value={isDarkColorScheme ? DARK_THEME : LIGHT_THEME}>
 				<StatusBar style={isDarkColorScheme ? "light" : "dark"} />
 				<GestureHandlerRootView style={{ flex: 1 }}>
-					<Stack>
-						<Stack.Screen name="(drawer)" options={{ headerShown: false }} />
-						<Stack.Screen
-							name="modal"
-							options={{ title: "Modal", presentation: "modal" }}
-						/>
-					</Stack>
+					<RootNavigator />
 				</GestureHandlerRootView>
 			</ThemeProvider>
 		</QueryClientProvider>

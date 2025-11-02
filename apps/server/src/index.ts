@@ -12,7 +12,7 @@ import { householdsRoute } from "./routes/households";
 const app = new Elysia()
 	.use(
 		cors({
-			origin: process.env.CORS_ORIGIN || "",
+			origin: [process.env.CORS_ORIGIN || "", "shopping-list://"],
 			methods: ["GET", "POST", "OPTIONS"],
 			allowedHeaders: ["Content-Type", "Authorization"],
 			credentials: true,
