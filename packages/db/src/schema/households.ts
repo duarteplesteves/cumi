@@ -1,4 +1,3 @@
-import { randomUUIDv7 } from "bun";
 import { relations } from "drizzle-orm";
 import * as t from "drizzle-orm/pg-core";
 import { pgEnum, pgTable } from "drizzle-orm/pg-core";
@@ -9,7 +8,7 @@ import { users } from "./users";
 export const rolesEnum = pgEnum("roles", ["member", "admin"]);
 
 export const households = pgTable("household", {
-	id: t.text("id").primaryKey().default(randomUUIDv7()),
+	id: t.text("id").primaryKey().default(Bun.randomUUIDv7()),
 	name: t.text("name").notNull(),
 	createdAt: timestamps.createdAt,
 	updatedAt: timestamps.updatedAt,
@@ -23,7 +22,7 @@ export const householdsRelations = relations(households, ({ many }) => ({
 export const householdMembers = pgTable(
 	"household_member",
 	{
-		id: t.text("id").primaryKey().default(randomUUIDv7()),
+		id: t.text("id").primaryKey().default(Bun.randomUUIDv7()),
 		userId: t
 			.text("user_id")
 			.notNull()

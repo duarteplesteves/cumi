@@ -1,4 +1,3 @@
-import { randomUUIDv7 } from "bun";
 import { relations } from "drizzle-orm";
 import * as t from "drizzle-orm/pg-core";
 import { pgTable } from "drizzle-orm/pg-core";
@@ -9,7 +8,7 @@ import { users } from "./users";
 export const products = pgTable(
 	"product",
 	{
-		id: t.text("id").primaryKey().default(randomUUIDv7()),
+		id: t.text("id").primaryKey().default(Bun.randomUUIDv7()),
 		name: t.text("name").notNull(),
 		description: t.text("description"),
 		defaultUnit: t
