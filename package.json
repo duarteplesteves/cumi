@@ -1,5 +1,5 @@
 {
-	"name": "shopping-list",
+	"name": "cumi",
 	"private": true,
 	"type": "module",
 	"workspaces": {
@@ -27,14 +27,14 @@
 		"dev:native": "turbo -F native dev",
 		"dev:web": "turbo -F web dev",
 		"dev:server": "turbo -F server dev",
-		"db:push": "turbo -F @shopping-list/db db:push",
-		"db:studio": "turbo -F @shopping-list/db db:studio",
-		"db:generate": "turbo -F @shopping-list/db db:generate",
-		"db:migrate": "turbo -F @shopping-list/db db:migrate",
-		"db:start": "turbo -F @shopping-list/db db:start",
-		"db:watch": "turbo -F @shopping-list/db db:watch",
-		"db:stop": "turbo -F @shopping-list/db db:stop",
-		"db:down": "turbo -F @shopping-list/db db:down"
+		"db:push": "turbo -F @cumi/db db:push",
+		"db:studio": "turbo -F @cumi/db db:studio",
+		"db:generate": "turbo -F @cumi/db db:generate",
+		"db:migrate": "turbo -F @cumi/db db:migrate",
+		"db:start": "turbo -F @cumi/db db:start",
+		"db:watch": "turbo -F @cumi/db db:watch",
+		"db:stop": "turbo -F @cumi/db db:stop",
+		"db:down": "turbo -F @cumi/db db:down"
 	},
 	"dependencies": {
 		"@elysiajs/openapi": "^1.4.11",

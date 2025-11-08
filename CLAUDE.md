@@ -49,10 +49,10 @@ The codebase is organized as a monorepo with three main categories:
 - `native` - React Native mobile app using Expo
 
 **Packages** (in `packages/`):
-- `@shopping-list/api` - tRPC router definitions and procedures
-- `@shopping-list/auth` - Better-Auth configuration shared across server and clients
-- `@shopping-list/db` - Drizzle ORM setup, schema definitions, and database utilities
-- `@shopping-list/email` - Email templates (React Email) and sending utilities (Resend)
+- `@cumi/api` - tRPC router definitions and procedures
+- `@cumi/auth` - Better-Auth configuration shared across server and clients
+- `@cumi/db` - Drizzle ORM setup, schema definitions, and database utilities
+- `@cumi/email` - Email templates (React Email) and sending utilities (Resend)
 
 ### Request Flow
 
@@ -70,7 +70,7 @@ The codebase is organized as a monorepo with three main categories:
 - Better-Auth is configured in `packages/auth/src/index.ts` with:
   - Drizzle adapter using plural table names and snake_case casing
   - Email/password authentication with Bun's built-in password hashing
-  - Magic link authentication using `@shopping-list/email` package
+  - Magic link authentication using `@cumi/email` package
   - Google OAuth
   - Expo plugin for mobile support
 - Session context is automatically injected into tRPC context
@@ -78,7 +78,7 @@ The codebase is organized as a monorepo with three main categories:
 
 ### Email System
 
-- Email infrastructure is in `@shopping-list/email` package
+- Email infrastructure is in `@cumi/email` package
 - Uses Resend for email delivery and React Email for templates
 - All email templates are in `packages/email/src/templates/`
 - Shared `sendEmail()` utility for sending any email
@@ -122,7 +122,7 @@ The database package references the server's `.env` file via relative path in `d
 
 1. Define the procedure in `packages/api/src/routers/index.ts` (or create a new router file)
 2. Use `publicProcedure` or `protectedProcedure` depending on auth requirements
-3. Access database via `import { db } from "@shopping-list/db"`
+3. Access database via `import { db } from "@cumi/db"`
 4. Type safety is automatically maintained across server and clients via `AppRouter` type export
 
 ### Modifying Database Schema
@@ -154,7 +154,7 @@ The database package references the server's `.env` file via relative path in `d
 4. Use the `sendEmail()` utility to send it:
 
 ```typescript
-import { sendEmail, MyTemplate } from "@shopping-list/email";
+import { sendEmail, MyTemplate } from "@cumi/email";
 
 await sendEmail({
   to: "user@example.com",

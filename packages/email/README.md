@@ -1,4 +1,4 @@
-# @shopping-list/email
+# @cumi/email
 
 Email package for Shopping List using Resend and React Email.
 
@@ -31,7 +31,7 @@ EMAIL_FROM=noreply@yourdomain.com  # Use onboarding@resend.dev for testing
 ### Sending Emails
 
 ```typescript
-import { sendEmail, MagicLinkEmail } from "@shopping-list/email";
+import { sendEmail, MagicLinkEmail } from "@cumi/email";
 
 await sendEmail({
   to: "user@example.com",
@@ -46,7 +46,7 @@ await sendEmail({
 ### Using the Resend Client Directly
 
 ```typescript
-import { resend, EMAIL_FROM } from "@shopping-list/email";
+import { resend, EMAIL_FROM } from "@cumi/email";
 import { render } from "@react-email/components";
 
 const html = await render(MyEmailTemplate({ props }));
@@ -144,7 +144,7 @@ export { WelcomeEmail } from "./templates/welcome";
 3. Use it in your code:
 
 ```typescript
-import { sendEmail, WelcomeEmail } from "@shopping-list/email";
+import { sendEmail, WelcomeEmail } from "@cumi/email";
 
 await sendEmail({
   to: "user@example.com",

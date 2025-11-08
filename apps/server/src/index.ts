@@ -1,9 +1,9 @@
 import "dotenv/config";
+import { createContext } from "@cumi/api/context";
+import { appRouter } from "@cumi/api/routers/index";
+import { auth } from "@cumi/auth";
 import { cors } from "@elysiajs/cors";
 import { openapi } from "@elysiajs/openapi";
-import { createContext } from "@shopping-list/api/context";
-import { appRouter } from "@shopping-list/api/routers/index";
-import { auth } from "@shopping-list/auth";
 import { fetchRequestHandler } from "@trpc/server/adapters/fetch";
 import { Elysia } from "elysia";
 import { betterAuthPlugin, OpenAPI } from "./http/plugins/better-auth";
@@ -12,7 +12,7 @@ import { householdsRoute } from "./routes/households";
 const app = new Elysia()
 	.use(
 		cors({
-			origin: [process.env.CORS_ORIGIN || "", "shopping-list://"],
+			origin: [process.env.CORS_ORIGIN || "", "cumi://"],
 			methods: ["GET", "POST", "OPTIONS"],
 			allowedHeaders: ["Content-Type", "Authorization"],
 			credentials: true,

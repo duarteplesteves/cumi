@@ -31,8 +31,8 @@
 		"@trpc/server": "catalog:",
 		"@tanstack/react-query": "^5.85.5",
 		"better-auth": "catalog:",
-		"@shopping-list/api": "workspace:*",
-		"@shopping-list/auth": "workspace:*"
+		"@cumi/api": "workspace:*",
+		"@cumi/auth": "workspace:*"
 	},
 	"devDependencies": {
 		"@tanstack/react-router-devtools": "^1.114.27",

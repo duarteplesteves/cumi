@@ -1,4 +1,4 @@
-import type { auth } from "@shopping-list/auth";
+import type { auth } from "@cumi/auth";
 import { inferAdditionalFields } from "better-auth/client/plugins";
 import { createAuthClient } from "better-auth/react";
 

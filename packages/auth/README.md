@@ -1,11 +1,11 @@
-# @shopping-list/auth
+# @cumi/auth
 
 Authentication package for Shopping List using Better-Auth.
 
 ## Features
 
 - **Email/Password Authentication** - Traditional username and password login
-- **Magic Link Authentication** - Passwordless authentication via email (uses `@shopping-list/email`)
+- **Magic Link Authentication** - Passwordless authentication via email (uses `@cumi/email`)
 - **Google OAuth** - Sign in with Google
 - **Expo Support** - Mobile authentication for React Native
 
@@ -29,7 +29,7 @@ RESEND_API_KEY=re_your_api_key_here
 EMAIL_FROM=noreply@yourdomain.com
 ```
 
-See `@shopping-list/email` package for email configuration details.
+See `@cumi/email` package for email configuration details.
 
 ## Usage
 

@@ -1,5 +1,5 @@
 {
-	"name": "@shopping-list/email",
+	"name": "@cumi/email",
 	"exports": {
 		".": {
 			"types": "./dist/index.d.ts",

@@ -1,4 +1,4 @@
-import { db, householdMembers, households } from "@shopping-list/db";
+import { db, householdMembers, households } from "@cumi/db";
 import { desc, eq } from "drizzle-orm";
 import { Elysia } from "elysia";
 import { z } from "zod";

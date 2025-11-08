@@ -1,4 +1,4 @@
-import { auth } from "@shopping-list/auth";
+import { auth } from "@cumi/auth";
 import Elysia from "elysia";
 
 export const betterAuthPlugin = new Elysia({

@@ -1,4 +1,4 @@
-import { auth } from "@shopping-list/auth";
+import { auth } from "@cumi/auth";
 import type { Context as ElysiaContext } from "elysia";
 
 export type CreateContextOptions = {

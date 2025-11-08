@@ -1,6 +1,6 @@
 import { expo } from "@better-auth/expo";
-import { db } from "@shopping-list/db";
-import { MagicLinkEmail, sendEmail } from "@shopping-list/email";
+import { db } from "@cumi/db";
+import { MagicLinkEmail, sendEmail } from "@cumi/email";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { magicLink, openAPI } from "better-auth/plugins";
@@ -30,7 +30,7 @@ export const auth = betterAuth({
 		process.env.CORS_ORIGIN || "",
 		"mybettertapp://",
 		"exp://",
-		"shopping-list://",
+		"cumi://",
 	],
 	emailAndPassword: {
 		enabled: true,

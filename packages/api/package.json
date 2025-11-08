@@ -1,5 +1,5 @@
 {
-	"name": "@shopping-list/api",
+	"name": "@cumi/api",
 	"exports": {
 		".": {
 			"types": "./dist/index.d.ts",
@@ -26,7 +26,7 @@
 		"elysia": "catalog:",
 		"dotenv": "catalog:",
 		"zod": "catalog:",
-		"@shopping-list/auth": "workspace:*",
-		"@shopping-list/db": "workspace:*"
+		"@cumi/auth": "workspace:*",
+		"@cumi/db": "workspace:*"
 	}
 }

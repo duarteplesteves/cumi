@@ -1,13 +1,19 @@
 {
 	"expo": {
-		"name": "shopping-list",
-		"slug": "shopping-list",
+		"name": "Cumi",
+		"slug": "cumi",
 		"version": "1.0.0",
 		"orientation": "portrait",
 		"icon": "./assets/images/icon.png",
 		"scheme": "mybettertapp",
 		"userInterfaceStyle": "automatic",
 		"newArchEnabled": true,
+		"owner": "duarteplesteves",
+		"extra": {
+			"eas": {
+				"projectId": "5aa6bb5e-f664-41c7-a978-309ac04ff7e2"
+			}
+		},
 		"ios": {
 			"supportsTablet": true
 		},
