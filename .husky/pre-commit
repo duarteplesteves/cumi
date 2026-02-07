@@ -1,8 +1,9 @@
-bun test --pass-with-no-tests
-
 #!/bin/sh
 # Exit on any error
 set -e
+
+# Run tests
+bun test --pass-with-no-tests
 
 # Check if there are any staged files
 if [ -z "$(git diff --cached --name-only)" ]; then
