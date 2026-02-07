@@ -18,5 +18,22 @@
         }
       }
     }
+  },
+  "files": {
+    "ignoreUnknown": false,
+    "includes": [
+      "!**/dist",
+      "!**/.turbo",
+      "!**/dev-dist",
+      "!**/.zed",
+      "!**/.vscode",
+      "!**/routeTree.gen.ts",
+      "!bts.jsonc",
+      "!**/.expo",
+      "!**/wrangler.jsonc",
+      "!**/.source",
+      "!**/.agents",
+      "!**/.claude"
+    ]
   }
 }
