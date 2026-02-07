@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "extends": ["ultracite/core"],
+  "extends": ["ultracite/biome/core", "ultracite/biome/react"],
   "javascript": {
     "globals": ["Bun"]
   },
@@ -8,6 +8,14 @@
     "rules": {
       "nursery": {
         "noParametersOnlyUsedInRecursion": "off"
+      },
+      "style": {
+        "useConsistentTypeDefinitions": {
+          "level": "error",
+          "options": {
+            "style": "type"
+          }
+        }
       }
     }
   }

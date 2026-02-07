@@ -138,11 +138,11 @@ export default function SignInScreen() {
 
           {/* Divider */}
           <View className="mb-6 flex-row items-center">
-            <View className="h-[1px] flex-1 bg-border" />
+            <View className="h-px flex-1 bg-border" />
             <Text className="mx-4 text-muted-foreground text-sm">
               or continue with email
             </Text>
-            <View className="h-[1px] flex-1 bg-border" />
+            <View className="h-px flex-1 bg-border" />
           </View>
 
           {/* Email Input */}

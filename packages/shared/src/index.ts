@@ -1,10 +1,10 @@
 /** biome-ignore-all lint/performance/noBarrelFile: Needed for the package */
 
 // Constants
-export * from "./constants/index.js";
+export * from "./constants";
 // Schemas
-export * from "./schemas/index.js";
+export * from "./schemas";
 // Types
-export * from "./types/index.js";
+export * from "./types";
 // Utilities
-export * from "./utils/index.js";
+export * from "./utils";

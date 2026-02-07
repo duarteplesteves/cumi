@@ -1,123 +1,109 @@
-# Ultracite Code Standards
+# CLAUDE.md
 
-This project uses **Ultracite**, a zero-config Biome preset that enforces strict code quality standards through automated formatting and linting.
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Quick Reference
+## Technology Stack
 
-- **Format code**: `npx ultracite fix`
-- **Check for issues**: `npx ultracite check`
-- **Diagnose setup**: `npx ultracite doctor`
+Turborepo monorepo using Bun (`packageManager: bun@1.3.1`) as runtime and package manager.
 
-Biome (the underlying engine) provides extremely fast Rust-based linting and formatting. Most issues are automatically fixable.
+- **Backend**: Elysia (HTTP server) + tRPC (type-safe API layer)
+- **Frontend**: React with TanStack Router (web) and React Native with Expo (mobile)
+- **Database**: PostgreSQL with Drizzle ORM
+- **Authentication**: Better-Auth with email/password, magic link, and Google OAuth
+- **Code Quality**: Biome via Ultracite preset, Husky pre-commit hooks
 
----
+## Development Commands
 
-## Core Principles
+```bash
+bun dev              # start all apps (server, web, native)
+bun dev:server       # backend only (port 3000)
+bun dev:web          # web only (port 3001)
+bun dev:native       # expo/react native only
 
-Write code that is **accessible, performant, type-safe, and maintainable**. Focus on clarity and explicit intent over brevity.
+bun build            # build all
+bun check-types      # typecheck all workspaces
+bun check            # biome lint+format with auto-fix
 
-### Type Safety & Explicitness
+bun db:start         # start postgres via docker (detached)
+bun db:push          # push schema changes (dev)
+bun db:generate      # generate migration files
+bun db:migrate       # apply migrations
+bun db:studio        # drizzle studio UI
+bun db:stop          # stop docker containers
+bun db:down          # stop + remove docker containers
 
-- Use explicit types for function parameters and return values when they enhance clarity
-- Prefer `unknown` over `any` when the type is genuinely unknown
-- Use const assertions (`as const`) for immutable values and literal types
-- Leverage TypeScript's type narrowing instead of type assertions
-- Use meaningful variable names instead of magic numbers - extract constants with descriptive names
+bun test             # run tests (pre-commit hook runs this)
+```
 
-### Modern JavaScript/TypeScript
+## Architecture
 
-- Use arrow functions for callbacks and short functions
-- Prefer `for...of` loops over `.forEach()` and indexed `for` loops
-- Use optional chaining (`?.`) and nullish coalescing (`??`) for safer property access
-- Prefer template literals over string concatenation
-- Use destructuring for object and array assignments
-- Use `const` by default, `let` only when reassignment is needed, never `var`
+### Monorepo Structure
 
-### Async & Promises
+**Apps** (`apps/`):
+- `server` — Elysia HTTP server hosting tRPC API + Better-Auth endpoints
+- `web` — React SPA with TanStack Router, TailwindCSS, shadcn/ui
+- `native` — React Native mobile app with Expo, NativeWind
 
-- Always `await` promises in async functions - don't forget to use the return value
-- Use `async/await` syntax instead of promise chains for better readability
-- Handle errors appropriately in async code with try-catch blocks
-- Don't use async functions as Promise executors
+**Packages** (`packages/`):
+- `@cumi/api` — tRPC router definitions and procedures
+- `@cumi/auth` — Better-Auth config shared across server and clients
+- `@cumi/db` — Drizzle ORM setup, schema definitions, database utilities
+- `@cumi/email` — Email templates (React Email) and sending via Resend
+- `@cumi/shared` — Shared constants, schemas, types, and utilities
 
-### React & JSX
+### Request Flow
 
-- Use function components over class components
-- Call hooks at the top level only, never conditionally
-- Specify all dependencies in hook dependency arrays correctly
-- Use the `key` prop for elements in iterables (prefer unique IDs over array indices)
-- Nest children between opening and closing tags instead of passing as props
-- Don't define components inside other components
-- Use semantic HTML and ARIA attributes for accessibility:
-  - Provide meaningful alt text for images
-  - Use proper heading hierarchy
-  - Add labels for form inputs
-  - Include keyboard event handlers alongside mouse events
-  - Use semantic elements (`<button>`, `<nav>`, etc.) instead of divs with roles
+1. Elysia server (`apps/server/src/index.ts`) receives requests
+2. `/api/auth/*` → Better-Auth handler; `/trpc/*` → tRPC fetch adapter
+3. tRPC router (`packages/api/src/routers/index.ts`) dispatches to procedures
+4. Session extracted from headers via Better-Auth (`packages/api/src/context.ts`)
+5. `publicProcedure` or `protectedProcedure` (throws `UNAUTHORIZED` if no session) executes business logic
+6. Drizzle ORM for database access
 
-### Error Handling & Debugging
+### Authentication
 
-- Remove `console.log`, `debugger`, and `alert` statements from production code
-- Throw `Error` objects with descriptive messages, not strings or other values
-- Use `try-catch` blocks meaningfully - don't catch errors just to rethrow them
-- Prefer early returns over nested conditionals for error cases
+- Config in `packages/auth/src/index.ts`
+- Drizzle adapter with plural table names and snake_case casing
+- Email/password (Bun's built-in password hashing), magic link, Google OAuth
+- Expo plugin for mobile support
+- Session context auto-injected into tRPC context
 
-### Code Organization
+### Database Schema
 
-- Keep functions focused and under reasonable cognitive complexity limits
-- Extract complex conditions into well-named boolean variables
-- Use early returns to reduce nesting
-- Prefer simple conditionals over nested ternary operators
-- Group related code together and separate concerns
+- Drizzle ORM with snake_case column naming
+- All IDs use UUIDv7 (`bun.randomUUIDv7()`)
+- Relations defined with Drizzle's `relations()` API
+- Cascade deletion on foreign keys where appropriate
+- Key tables: users, sessions, accounts, verifications (auth), households, household_members (roles: member/admin), products (scoped to households)
 
-### Security
+### Environment
 
-- Add `rel="noopener"` when using `target="_blank"` on links
-- Avoid `dangerouslySetInnerHTML` unless absolutely necessary
-- Don't use `eval()` or assign directly to `document.cookie`
-- Validate and sanitize user input
+Variables loaded from `apps/server/.env`. The DB package references it via relative path in `drizzle.config.ts`.
 
-### Performance
+Required: `DATABASE_URL`, `CORS_ORIGIN`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `RESEND_API_KEY`, `EMAIL_FROM`
 
-- Avoid spread syntax in accumulators within loops
-- Use top-level regex literals instead of creating them in loops
-- Prefer specific imports over namespace imports
-- Avoid barrel files (index files that re-export everything)
-- Use proper image components (e.g., Next.js `<Image>`) over `<img>` tags
+## Code Style
 
-### Framework-Specific Guidance
+- Biome config extends Ultracite (`biome.jsonc`): prefer `type` over `interface`, `Bun` is a global
+- Pre-commit hook: runs `bun test`, then formats staged files with `ultracite fix` and re-stages
+- Use `for...of` over `.forEach()`, arrow functions for callbacks, `const` by default
+- No barrel files except in package entry points (where `biome-ignore` is used)
 
-**Next.js:**
-- Use Next.js `<Image>` component for images
-- Use `next/head` or App Router metadata API for head elements
-- Use Server Components for async data fetching instead of async Client Components
+## Common Workflows
 
-**React 19+:**
-- Use ref as a prop instead of `React.forwardRef`
+### Adding a tRPC Procedure
 
-**Solid/Svelte/Vue/Qwik:**
-- Use `class` and `for` attributes (not `className` or `htmlFor`)
+1. Define in `packages/api/src/routers/` using `publicProcedure` or `protectedProcedure`
+2. Access DB via `import { db } from "@cumi/db"`
+3. Type safety flows automatically to clients via `AppRouter` export
 
----
+### Modifying Database Schema
 
-## Testing
+1. Update schema in `packages/db/src/schema/`
+2. `bun db:generate` → `bun db:migrate` (or `bun db:push` for dev)
 
-- Write assertions inside `it()` or `test()` blocks
-- Avoid done callbacks in async tests - use async/await instead
-- Don't use `.only` or `.skip` in committed code
-- Keep test suites reasonably flat - avoid excessive `describe` nesting
+### Working with Emails
 
-## When Biome Can't Help
-
-Biome's linter will catch most issues automatically. Focus your attention on:
-
-1. **Business logic correctness** - Biome can't validate your algorithms
-2. **Meaningful naming** - Use descriptive names for functions, variables, and types
-3. **Architecture decisions** - Component structure, data flow, and API design
-4. **Edge cases** - Handle boundary conditions and error states
-5. **User experience** - Accessibility, performance, and usability considerations
-6. **Documentation** - Add comments for complex logic, but prefer self-documenting code
-
----
-
-Most formatting and common issues are automatically fixed by Biome. Run `npx ultracite fix` before committing to ensure compliance.
+1. Create template in `packages/email/src/templates/`
+2. Export from `packages/email/src/index.ts`
+3. Use `sendEmail()` utility to send

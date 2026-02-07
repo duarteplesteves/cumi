@@ -1,21 +1,23 @@
 import {
   DarkTheme,
   DefaultTheme,
+  NavigationContainer,
   type Theme,
-  ThemeProvider,
 } from "@react-navigation/native";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Stack, useRouter, useSegments } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { GestureHandlerRootView } from "react-native-gesture-handler";
-import "../global.css";
 import React, { useEffect, useRef } from "react";
 import { Platform } from "react-native";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
+import { SafeAreaListener } from "react-native-safe-area-context";
+import { Uniwind } from "uniwind";
 import { setAndroidNavigationBar } from "@/lib/android-navigation-bar";
 import { authClient } from "@/lib/auth-client";
 import { NAV_THEME } from "@/lib/constants";
 import { useColorScheme } from "@/lib/use-color-scheme";
 import { queryClient } from "@/utils/trpc";
+import "../global.css";
 
 const LIGHT_THEME: Theme = {
   ...DefaultTheme,
@@ -49,7 +51,7 @@ function RootNavigator() {
       // User is signed in but still in auth group, redirect to main app
       router.replace("/(drawer)");
     }
-  }, [session, segments, isPending, router.replace]);
+  }, [session, segments, isPending, router]);
 
   return (
     <Stack>
@@ -86,12 +88,18 @@ export default function RootLayout() {
   }
   return (
     <QueryClientProvider client={queryClient}>
-      <ThemeProvider value={isDarkColorScheme ? DARK_THEME : LIGHT_THEME}>
+      <NavigationContainer theme={isDarkColorScheme ? DARK_THEME : LIGHT_THEME}>
         <StatusBar style={isDarkColorScheme ? "light" : "dark"} />
         <GestureHandlerRootView style={{ flex: 1 }}>
-          <RootNavigator />
+          <SafeAreaListener
+            onChange={({ insets }) => {
+              Uniwind.updateInsets(insets);
+            }}
+          >
+            <RootNavigator />
+          </SafeAreaListener>
         </GestureHandlerRootView>
-      </ThemeProvider>
+      </NavigationContainer>
     </QueryClientProvider>
   );
 }
