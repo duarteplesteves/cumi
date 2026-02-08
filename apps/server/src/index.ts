@@ -1,44 +1,65 @@
-import "dotenv/config";
 import { createContext } from "@cumi/api/context";
 import { appRouter } from "@cumi/api/routers/index";
-import { auth } from "@cumi/auth";
+import { env } from "@cumi/env/server";
 import { cors } from "@elysiajs/cors";
 import { openapi } from "@elysiajs/openapi";
 import { fetchRequestHandler } from "@trpc/server/adapters/fetch";
 import { Elysia } from "elysia";
+import { healthcheckPlugin } from "elysia-healthcheck";
+import z from "zod";
 import { betterAuthPlugin, OpenAPI } from "./http/plugins/better-auth";
-import { householdsRoute } from "./routes/households";
+import { acquisitionsRoute } from "./modules/acquisitions";
+import { cartRoute } from "./modules/cart";
+import { householdsRoute } from "./modules/households";
+import { neededProductsRoute } from "./modules/needed-products";
+import { productsRoute } from "./modules/products";
+import { errorHandler } from "./utils/errors";
 
-const app = new Elysia()
+const app = new Elysia({ prefix: "/api" })
+  .use(errorHandler)
+  .use(
+    openapi({
+      documentation: {
+        components: await OpenAPI.components,
+        paths: await OpenAPI.getPaths(),
+        tags: [
+          { name: "App", description: "General endpoints" },
+          { name: "Acquisitions", description: "Acquisitions endpoints" },
+          {
+            name: "Cart",
+            description: "Cart endpoints",
+          },
+          {
+            name: "Households",
+            description: "Households endpoints",
+          },
+          { name: "Needed products", description: "Needed products endpoints" },
+          { name: "Products", description: "Products endpoints" },
+        ],
+      },
+      mapJsonSchema: {
+        zod: z.toJSONSchema,
+      },
+      // references: fromTypes(
+      //   env.NODE_ENV === "production" ? "dist/index.d.ts" : "src/index.ts"
+      // ),
+    })
+  )
   .use(
     cors({
-      origin: [process.env.CORS_ORIGIN || "", "cumi://"],
-      methods: ["GET", "POST", "OPTIONS"],
+      origin: [...env.CORS_ORIGIN, "cumi://"],
+      methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
       allowedHeaders: ["Content-Type", "Authorization"],
       credentials: true,
     })
   )
-  .use(
-    openapi({
-      documentation: {
-        // info: { version: "0.0.1", title: "Shopping List App" },
-        components: await OpenAPI.components,
-        paths: await OpenAPI.getPaths(),
-      },
-      // mapJsonSchema: {
-      //   zod: z.toJSONSchema,
-      // },
-    })
-  )
+  .use(healthcheckPlugin())
   .use(betterAuthPlugin)
   .use(householdsRoute)
-  .all("/api/auth/*", async (context) => {
-    const { request, status } = context;
-    if (["POST", "GET"].includes(request.method)) {
-      return await auth.handler(request);
-    }
-    return status(405);
-  })
+  .use(productsRoute)
+  .use(neededProductsRoute)
+  .use(acquisitionsRoute)
+  .use(cartRoute)
   .all("/trpc/*", async (context) => {
     const res = await fetchRequestHandler({
       endpoint: "/trpc",
@@ -48,10 +69,7 @@ const app = new Elysia()
     });
     return res;
   })
-  .get("/", () => "OK")
-  .listen(3000, () => {
-    console.log("Server is running on http://localhost:3000");
-  });
+  .listen(process.env.PORT ?? 3000);
 
 console.log(
   `🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`

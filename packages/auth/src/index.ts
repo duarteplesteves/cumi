@@ -1,37 +1,18 @@
 import { expo } from "@better-auth/expo";
 import { db } from "@cumi/db";
-import { MagicLinkEmail, sendEmail } from "@cumi/email";
+import { env } from "@cumi/env/server";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { magicLink, openAPI } from "better-auth/plugins";
+import { openAPI } from "better-auth/plugins";
 
 export const auth = betterAuth({
+  basePath: "/auth",
   database: drizzleAdapter(db, {
     provider: "pg",
     usePlural: true,
   }),
-  plugins: [
-    openAPI(),
-    magicLink({
-      sendMagicLink: async ({ email, url }) => {
-        await sendEmail({
-          to: email,
-          subject: "Sign in to Shopping List",
-          template: MagicLinkEmail({
-            magicLink: url,
-            email,
-          }),
-        });
-      },
-    }),
-    expo(),
-  ],
-  trustedOrigins: [
-    process.env.CORS_ORIGIN || "",
-    "mybettertapp://",
-    "exp://",
-    "cumi://",
-  ],
+  plugins: [openAPI(), expo()],
+  trustedOrigins: [...env.CORS_ORIGIN, "cumi://"],
   emailAndPassword: {
     enabled: true,
     autoSignIn: true,
@@ -42,8 +23,8 @@ export const auth = betterAuth({
   },
   socialProviders: {
     google: {
-      clientId: process.env.GOOGLE_CLIENT_ID as string,
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
+      clientId: env.AUTH_GOOGLE_ID,
+      clientSecret: env.AUTH_GOOGLE_SECRET,
       accessType: "offline",
       prompt: "select_account consent",
     },

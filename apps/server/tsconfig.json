@@ -1,5 +1,5 @@
 {
-  "extends": "../../tsconfig.base.json",
+  "extends": "@cumi/config/tsconfig.base.json",
   "compilerOptions": {
     "composite": true,
     "outDir": "dist",
@@ -7,7 +7,6 @@
     "paths": {
       "@/*": ["./src/*"]
     },
-    "jsx": "react-jsx",
-    "strictNullChecks": true
+    "jsx": "react-jsx"
   }
 }

@@ -4,7 +4,7 @@ import Elysia from "elysia";
 
 export const betterAuthPlugin = new Elysia({
   name: "better-auth",
-  prefix: "/api/auth",
+  prefix: "/auth",
 })
   .mount(auth.handler)
   .macro({

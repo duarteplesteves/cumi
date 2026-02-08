@@ -1,0 +1,3 @@
+{
+  "extends": "@cumi/config/tsconfig.base.json"
+}

@@ -4,11 +4,9 @@
   "type": "module",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
       "default": "./src/index.ts"
     },
     "./*": {
-      "types": "./dist/*.d.ts",
       "default": "./src/*.ts"
     }
   },
@@ -24,17 +22,17 @@
     "db:down": "docker compose down"
   },
   "devDependencies": {
+    "typescript": "catalog:",
+    "@cumi/config": "workspace:*",
     "drizzle-kit": "^0.31.8",
     "@types/pg": "^8.16.0",
     "tsdown": "catalog:"
-  },
-  "peerDependencies": {
-    "typescript": "^5"
   },
   "dependencies": {
     "drizzle-orm": "^0.45.1",
     "pg": "^8.18.0",
     "dotenv": "catalog:",
-    "zod": "catalog:"
+    "zod": "catalog:",
+    "@cumi/env": "workspace:*"
   }
 }

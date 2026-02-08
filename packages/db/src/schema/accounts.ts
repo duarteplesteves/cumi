@@ -12,8 +12,12 @@ export const accounts = pgTable("accounts", {
   accessToken: text("access_token"),
   refreshToken: text("refresh_token"),
   idToken: text("id_token"),
-  accessTokenExpiresAt: timestamp("access_token_expires_at"),
-  refreshTokenExpiresAt: timestamp("refresh_token_expires_at"),
+  accessTokenExpiresAt: timestamp("access_token_expires_at", {
+    mode: "string",
+  }),
+  refreshTokenExpiresAt: timestamp("refresh_token_expires_at", {
+    mode: "string",
+  }),
   scope: text("scope"),
   password: text("password"),
   createdAt: timestamps.createdAt,

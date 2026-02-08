@@ -7,13 +7,17 @@ import {
   varchar,
 } from "drizzle-orm/pg-core";
 import { timestamps } from "../utils";
+import { acquisitions } from "./acquisitions";
 import { households } from "./households";
+import { neededProducts } from "./needed-products";
 import { users } from "./users";
 
 export const products = pgTable(
   "product",
   {
-    id: text("id").primaryKey().default(Bun.randomUUIDv7()),
+    id: text("id")
+      .primaryKey()
+      .$defaultFn(() => Bun.randomUUIDv7()),
     name: text("name").notNull(),
     description: text("description"),
     defaultUnit: varchar("default_unit", { length: 16 }) // "un", "kg", "g", "L", "ml", etc. TODO: review
@@ -39,7 +43,7 @@ export const products = pgTable(
   ]
 );
 
-export const productsRelations = relations(products, ({ one }) => ({
+export const productsRelations = relations(products, ({ one, many }) => ({
   household: one(households, {
     fields: [products.householdId],
     references: [households.id],
@@ -50,4 +54,10 @@ export const productsRelations = relations(products, ({ one }) => ({
     references: [users.id],
     relationName: "productCreatedBy",
   }),
+  neededProduct: one(neededProducts, {
+    fields: [products.id],
+    references: [neededProducts.productId],
+    relationName: "neededProductProduct",
+  }),
+  acquisitions: many(acquisitions),
 }));
