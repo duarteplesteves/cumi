@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Technology Stack
 
-Turborepo monorepo using Bun (`packageManager: bun@1.3.1`) as runtime and package manager.
+Turborepo monorepo using Bun (`packageManager: bun@1.3.8`) as runtime and package manager.
 
 - **Backend**: Elysia (HTTP server) with REST routes + tRPC (minimal, mostly scaffolding)
 - **Frontend**: React with TanStack Router (web) and React Native with Expo (mobile)
@@ -51,6 +51,8 @@ bun test             # run tests (bun's built-in runner, --pass-with-no-tests)
 - `@cumi/db` — Drizzle ORM setup, schema definitions, database utilities
 - `@cumi/email` — Email templates (React Email) and sending via Resend
 - `@cumi/shared` — Shared constants, schemas, types, and utilities
+- `@cumi/config` — Shared configs (TypeScript, Biome)
+- `@cumi/env` — Environment variable management
 
 ### Request Flow
 

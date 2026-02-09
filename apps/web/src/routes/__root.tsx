@@ -10,9 +10,9 @@ import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 import Header from "@/components/header";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
+import { Spinner } from "@/components/ui/spinner";
 import type { trpc } from "@/utils/trpc";
 import "../index.css";
-import { Spinner } from "@/components/ui/spinner";
 
 export type RouterAppContext = {
   trpc: typeof trpc;
