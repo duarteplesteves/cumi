@@ -3,3 +3,224 @@
 @import "heroui-native/styles";
 
 @source "./node_modules/heroui-native/lib";
+
+/* Color palettes — defined as plain CSS vars so @layer theme can reference them */
+:root {
+  /* Cardinal */
+  --cardinal-50: #fcf7f7;
+  --cardinal-100: #f7e5e5;
+  --cardinal-200: #f5d0d0;
+  --cardinal-300: #f4b6b8;
+  --cardinal-400: #f6989d;
+  --cardinal-500: #fa6d7a;
+  --cardinal-600: #f93359;
+  --cardinal-700: #be123c;
+  --cardinal-800: #a50f33;
+  --cardinal-900: #740721;
+  --cardinal-950: #3c020d;
+
+  /* Carrot */
+  --carrot-50: #fcf7f5;
+  --carrot-100: #f7e7dc;
+  --carrot-200: #f5d2bb;
+  --carrot-300: #f7ba90;
+  --carrot-400: #fb923c;
+  --carrot-500: #e68636;
+  --carrot-600: #ca742e;
+  --carrot-700: #a75f24;
+  --carrot-800: #81491a;
+  --carrot-900: #5a310f;
+  --carrot-950: #2e1604;
+
+  /* Tapa */
+  --tapa-50: #f9f8f7;
+  --tapa-100: #d3cfcd;
+  --tapa-200: #b6aea8;
+  --tapa-300: #9c948e;
+  --tapa-400: #78716c;
+  --tapa-500: #6a6460;
+  --tapa-600: #544f4c;
+  --tapa-700: #423e3b;
+  --tapa-800: #312d2b;
+  --tapa-900: #201e1c;
+  --tapa-950: #131110;
+}
+
+@layer theme {
+  @variant light {
+    /* Base */
+    --background: var(--tapa-50);
+    --foreground: var(--tapa-900);
+    --muted: var(--tapa-300);
+
+    /* Surface */
+    --surface: #ffffff;
+    --surface-foreground: var(--tapa-900);
+    --surface-secondary: var(--tapa-50);
+    --surface-secondary-foreground: var(--tapa-900);
+    --surface-tertiary: var(--tapa-100);
+    --surface-tertiary-foreground: var(--tapa-900);
+
+    /* Overlay */
+    --overlay: #ffffff;
+    --overlay-foreground: var(--tapa-900);
+
+    /* Default */
+    --default: var(--carrot-200);
+    --default-foreground: var(--carrot-900);
+
+    /* Accent */
+    --accent: var(--carrot-400);
+    --accent-foreground: #ffffff;
+
+    /* Form fields */
+    --field-background: #ffffff;
+    --field-foreground: var(--tapa-900);
+    --field-placeholder: var(--tapa-300);
+    --field-border: transparent;
+
+    /* Status */
+    --danger: var(--cardinal-700);
+    --danger-foreground: #ffffff;
+
+    /* Segment */
+    --segment: #ffffff;
+    --segment-foreground: var(--tapa-900);
+
+    /* Misc */
+    --border: var(--carrot-100);
+    --separator: var(--carrot-200);
+    --focus: var(--carrot-400);
+    --link: var(--tapa-900);
+
+    /* Shadows */
+    --surface-shadow:
+      0 2px 4px 0 rgba(0, 0, 0, 0.04), 0 1px 2px 0 rgba(0, 0, 0, 0.06),
+      0 0 1px 0 rgba(0, 0, 0, 0.06);
+    --overlay-shadow:
+      0 2px 8px 0 rgba(0, 0, 0, 0.04), 0 -6px 12px 0 rgba(0, 0, 0, 0.02),
+      0 14px 28px 0 rgba(0, 0, 0, 0.06);
+    --field-shadow:
+      0 2px 4px 0 rgba(0, 0, 0, 0.04), 0 1px 2px 0 rgba(0, 0, 0, 0.06),
+      0 0 1px 0 rgba(0, 0, 0, 0.06);
+  }
+
+  @variant dark {
+    /* Base */
+    --background: var(--tapa-950);
+    --foreground: var(--tapa-50);
+    --muted: var(--tapa-300);
+
+    /* Surface */
+    --surface: var(--tapa-900);
+    --surface-foreground: var(--tapa-50);
+    --surface-secondary: var(--tapa-800);
+    --surface-secondary-foreground: var(--tapa-50);
+    --surface-tertiary: var(--tapa-700);
+    --surface-tertiary-foreground: var(--tapa-50);
+
+    /* Overlay */
+    --overlay: var(--tapa-900);
+    --overlay-foreground: var(--tapa-50);
+
+    /* Default */
+    --default: var(--tapa-800);
+    --default-foreground: var(--tapa-50);
+
+    /* Accent */
+    --accent: var(--carrot-400);
+    --accent-foreground: #ffffff;
+
+    /* Form fields */
+    --field-background: var(--tapa-900);
+    --field-foreground: var(--tapa-50);
+    --field-placeholder: var(--tapa-300);
+    --field-border: transparent;
+
+    /* Status */
+    --danger: var(--cardinal-600);
+    --danger-foreground: #ffffff;
+
+    /* Segment */
+    --segment: var(--tapa-700);
+    --segment-foreground: var(--tapa-50);
+
+    /* Misc */
+    --border: var(--tapa-800);
+    --separator: var(--tapa-700);
+    --focus: var(--carrot-400);
+    --link: var(--tapa-50);
+
+    /* Shadows */
+    --surface-shadow: 0 0 0 0 transparent inset;
+    --overlay-shadow: 0 0 1px 0 rgba(255, 255, 255, 0.2) inset;
+    --field-shadow: 0 0 0 0 transparent inset;
+  }
+}
+
+/* Compatibility aliases for shadcn class names used in .tsx files */
+@layer theme {
+  @variant light {
+    --card: #ffffff;
+    --card-foreground: var(--tapa-900);
+    --destructive: var(--cardinal-700);
+    --destructive-foreground: #ffffff;
+    --muted-foreground: var(--cardinal-800);
+  }
+
+  @variant dark {
+    --card: var(--tapa-900);
+    --card-foreground: var(--tapa-50);
+    --destructive: var(--cardinal-600);
+    --destructive-foreground: #ffffff;
+    --muted-foreground: var(--cardinal-400);
+  }
+}
+
+@theme inline {
+  /* Compatibility aliases */
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+
+  /* Cardinal palette */
+  --color-cardinal-50: var(--cardinal-50);
+  --color-cardinal-100: var(--cardinal-100);
+  --color-cardinal-200: var(--cardinal-200);
+  --color-cardinal-300: var(--cardinal-300);
+  --color-cardinal-400: var(--cardinal-400);
+  --color-cardinal-500: var(--cardinal-500);
+  --color-cardinal-600: var(--cardinal-600);
+  --color-cardinal-700: var(--cardinal-700);
+  --color-cardinal-800: var(--cardinal-800);
+  --color-cardinal-900: var(--cardinal-900);
+  --color-cardinal-950: var(--cardinal-950);
+
+  /* Carrot palette */
+  --color-carrot-50: var(--carrot-50);
+  --color-carrot-100: var(--carrot-100);
+  --color-carrot-200: var(--carrot-200);
+  --color-carrot-300: var(--carrot-300);
+  --color-carrot-400: var(--carrot-400);
+  --color-carrot-500: var(--carrot-500);
+  --color-carrot-600: var(--carrot-600);
+  --color-carrot-700: var(--carrot-700);
+  --color-carrot-800: var(--carrot-800);
+  --color-carrot-900: var(--carrot-900);
+  --color-carrot-950: var(--carrot-950);
+
+  /* Tapa palette */
+  --color-tapa-50: var(--tapa-50);
+  --color-tapa-100: var(--tapa-100);
+  --color-tapa-200: var(--tapa-200);
+  --color-tapa-300: var(--tapa-300);
+  --color-tapa-400: var(--tapa-400);
+  --color-tapa-500: var(--tapa-500);
+  --color-tapa-600: var(--tapa-600);
+  --color-tapa-700: var(--tapa-700);
+  --color-tapa-800: var(--tapa-800);
+  --color-tapa-900: var(--tapa-900);
+  --color-tapa-950: var(--tapa-950);
+}
