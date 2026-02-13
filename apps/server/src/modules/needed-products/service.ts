@@ -1,26 +1,16 @@
-import { db, neededProducts, products } from "@cumi/db";
-import { and, eq } from "drizzle-orm";
+import { db, eq, neededProducts } from "@cumi/db";
 import { NotFoundError } from "@/utils/errors";
 
 export class NeededProductService {
   async getAll(householdId: string) {
-    const rows = await db
-      .select({
-        id: neededProducts.id,
-        productId: neededProducts.productId,
-        householdId: neededProducts.householdId,
-        addedById: neededProducts.addedById,
-        quantity: neededProducts.quantity,
-        unit: neededProducts.unit,
-        note: neededProducts.note,
-        createdAt: neededProducts.createdAt,
-        productName: products.name,
-        productDescription: products.description,
-        productDefaultUnit: products.defaultUnit,
-      })
-      .from(neededProducts)
-      .innerJoin(products, eq(neededProducts.productId, products.id))
-      .where(eq(neededProducts.householdId, householdId));
+    const rows = await db.query.neededProducts.findMany({
+      where: (np, { eq }) => eq(np.householdId, householdId),
+      with: {
+        product: {
+          columns: { name: true, description: true, defaultUnit: true },
+        },
+      },
+    });
 
     return rows.map((row) => ({
       id: row.id,
@@ -32,9 +22,9 @@ export class NeededProductService {
       note: row.note,
       createdAt: row.createdAt,
       product: {
-        name: row.productName,
-        description: row.productDescription,
-        defaultUnit: row.productDefaultUnit,
+        name: row.product.name,
+        description: row.product.description,
+        defaultUnit: row.product.defaultUnit,
       },
     }));
   }
@@ -51,8 +41,8 @@ export class NeededProductService {
   ) {
     // Verify product belongs to this household
     const product = await db.query.products.findFirst({
-      where: (p) =>
-        and(eq(p.id, data.productId), eq(p.householdId, householdId)),
+      where: (p, { eq }) =>
+        eq(p.id, data.productId) && eq(p.householdId, householdId),
     });
     if (!product) {
       throw new NotFoundError("Product not found in this household");
@@ -92,8 +82,8 @@ export class NeededProductService {
     }
   ) {
     const existing = await db.query.neededProducts.findFirst({
-      where: (np) =>
-        and(eq(np.id, neededProductId), eq(np.householdId, householdId)),
+      where: (np, { eq }) =>
+        eq(np.id, neededProductId) && eq(np.householdId, householdId),
     });
     if (!existing) {
       throw new NotFoundError("Needed product not found");
@@ -110,8 +100,8 @@ export class NeededProductService {
 
   async delete(householdId: string, neededProductId: string) {
     const existing = await db.query.neededProducts.findFirst({
-      where: (np) =>
-        and(eq(np.id, neededProductId), eq(np.householdId, householdId)),
+      where: (np, { eq }) =>
+        eq(np.id, neededProductId) && eq(np.householdId, householdId),
     });
     if (!existing) {
       throw new NotFoundError("Needed product not found");

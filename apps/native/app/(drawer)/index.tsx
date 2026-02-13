@@ -1,4 +1,4 @@
-import { iff } from "@cumi/shared";
+import { iff } from "@cumi/shared/utils";
 import { useQuery } from "@tanstack/react-query";
 import { ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { Container } from "@/components/container";

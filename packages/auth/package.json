@@ -1,25 +1,18 @@
 {
   "name": "@cumi/auth",
-  "version": "0.0.1",
+  "type": "module",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
       "default": "./src/index.ts"
     },
     "./*": {
-      "types": "./dist/*.d.ts",
       "default": "./src/*.ts"
     }
   },
-  "type": "module",
-  "scripts": {
-    "build": "tsdown"
-  },
+  "scripts": {},
   "devDependencies": {
-    "tsdown": "catalog:"
-  },
-  "peerDependencies": {
-    "typescript": "^5"
+    "@cumi/config": "workspace:*",
+    "typescript": "catalog:"
   },
   "dependencies": {
     "better-auth": "catalog:",
@@ -27,6 +20,7 @@
     "dotenv": "catalog:",
     "zod": "catalog:",
     "@cumi/db": "workspace:*",
+    "@cumi/env": "workspace:*",
     "@cumi/email": "workspace:*"
   }
 }

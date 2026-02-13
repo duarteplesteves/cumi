@@ -9,4 +9,5 @@ export const db = drizzle(env.DATABASE_URL, {
   schema,
 });
 
+export { and, desc, eq } from "drizzle-orm";
 export * from "./schema";

@@ -1,61 +1,46 @@
-import {
-  db,
-  householdMembers,
-  households,
-  neededProducts,
-  products,
-} from "@cumi/db";
-import { eq } from "drizzle-orm";
+import { db } from "@cumi/db";
 
 export class CartService {
   async getAll(userId: string) {
-    const rows = await db
-      .select({
-        id: neededProducts.id,
-        productId: neededProducts.productId,
-        quantity: neededProducts.quantity,
-        unit: neededProducts.unit,
-        note: neededProducts.note,
-        createdAt: neededProducts.createdAt,
-        addedById: neededProducts.addedById,
-        householdId: neededProducts.householdId,
-        householdName: households.name,
-        productName: products.name,
-        productDescription: products.description,
-        productDefaultUnit: products.defaultUnit,
-      })
-      .from(neededProducts)
-      .innerJoin(
-        householdMembers,
-        eq(neededProducts.householdId, householdMembers.householdId)
-      )
-      .innerJoin(products, eq(neededProducts.productId, products.id))
-      .innerJoin(households, eq(neededProducts.householdId, households.id))
-      .where(eq(householdMembers.userId, userId));
+    const rows = await db.query.householdMembers.findMany({
+      where: (fields, { eq }) => eq(fields.userId, userId),
+      columns: {},
+      with: {
+        household: {
+          columns: { id: true, name: true },
+          with: {
+            neededProducts: {
+              with: {
+                product: {
+                  columns: { name: true, description: true, defaultUnit: true },
+                },
+              },
+            },
+          },
+        },
+      },
+    });
 
-    // Group by household
-    const grouped: Record<
-      string,
-      {
-        householdId: string;
-        householdName: string;
-        items: (typeof rows)[number][];
-      }
-    > = {};
-
-    for (const row of rows) {
-      if (!grouped[row.householdId]) {
-        grouped[row.householdId] = {
-          householdId: row.householdId,
-          householdName: row.householdName,
-          items: [],
-        };
-      }
-      // biome-ignore lint/style/noNonNullAssertion: guaranteed by the if-check above
-      grouped[row.householdId]!.items.push(row);
-    }
-
-    return Object.values(grouped);
+    return rows
+      .filter((row) => row.household.neededProducts.length > 0)
+      .map((row) => ({
+        householdId: row.household.id,
+        householdName: row.household.name,
+        items: row.household.neededProducts.map((np) => ({
+          id: np.id,
+          productId: np.productId,
+          quantity: np.quantity,
+          unit: np.unit,
+          note: np.note,
+          createdAt: np.createdAt,
+          addedById: np.addedById,
+          householdId: row.household.id,
+          householdName: row.household.name,
+          productName: np.product.name,
+          productDescription: np.product.description,
+          productDefaultUnit: np.product.defaultUnit,
+        })),
+      }));
   }
 }
 

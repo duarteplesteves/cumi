@@ -1,27 +1,25 @@
+import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
-import { TabBarIcon } from "@/components/tabbar-icon";
-import { useColorScheme } from "@/lib/use-color-scheme";
+import { useThemeColor } from "heroui-native";
 
 export default function TabLayout() {
-  const { isDarkColorScheme } = useColorScheme();
+  const themeColorForeground = useThemeColor("foreground");
+  const themeColorBackground = useThemeColor("background");
 
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: isDarkColorScheme
-          ? "hsl(217.2 91.2% 59.8%)"
-          : "hsl(221.2 83.2% 53.3%)",
-        tabBarInactiveTintColor: isDarkColorScheme
-          ? "hsl(215 20.2% 65.1%)"
-          : "hsl(215.4 16.3% 46.9%)",
+        headerStyle: {
+          backgroundColor: themeColorBackground,
+        },
+        headerTintColor: themeColorForeground,
+        headerTitleStyle: {
+          color: themeColorForeground,
+          fontWeight: "600",
+        },
         tabBarStyle: {
-          backgroundColor: isDarkColorScheme
-            ? "hsl(222.2 84% 4.9%)"
-            : "hsl(0 0% 100%)",
-          borderTopColor: isDarkColorScheme
-            ? "hsl(217.2 32.6% 17.5%)"
-            : "hsl(214.3 31.8% 91.4%)",
+          backgroundColor: themeColorBackground,
         },
       }}
     >
@@ -29,15 +27,17 @@ export default function TabLayout() {
         name="index"
         options={{
           title: "Home",
-          tabBarIcon: ({ color }) => <TabBarIcon color={color} name="home" />,
+          tabBarIcon: ({ color, size }: { color: string; size: number }) => (
+            <Ionicons color={color} name="home" size={size} />
+          ),
         }}
       />
       <Tabs.Screen
         name="two"
         options={{
           title: "Explore",
-          tabBarIcon: ({ color }) => (
-            <TabBarIcon color={color} name="compass" />
+          tabBarIcon: ({ color, size }: { color: string; size: number }) => (
+            <Ionicons color={color} name="compass" size={size} />
           ),
         }}
       />

@@ -1,27 +1,30 @@
 import { Link, Stack } from "expo-router";
+import { Button, Surface } from "heroui-native";
 import { Text, View } from "react-native";
+
 import { Container } from "@/components/container";
 
 export default function NotFoundScreen() {
   return (
     <>
-      <Stack.Screen options={{ title: "Oops!" }} />
+      <Stack.Screen options={{ title: "Not Found" }} />
       <Container>
-        <View className="flex-1 items-center justify-center p-6">
-          <View className="items-center">
-            <Text className="mb-4 text-6xl">🤔</Text>
-            <Text className="mb-2 text-center font-bold text-2xl text-foreground">
+        <View className="flex-1 items-center justify-center p-4">
+          <Surface
+            className="max-w-sm items-center rounded-lg p-6"
+            variant="secondary"
+          >
+            <Text className="mb-3 text-4xl">🤔</Text>
+            <Text className="mb-1 font-medium text-foreground text-lg">
               Page Not Found
             </Text>
-            <Text className="mb-8 max-w-sm text-center text-muted-foreground">
-              Sorry, the page you're looking for doesn't exist.
+            <Text className="mb-4 text-center text-muted text-sm">
+              The page you're looking for doesn't exist.
             </Text>
             <Link asChild href="/">
-              <Text className="rounded-lg bg-primary/10 px-6 py-3 font-medium text-primary">
-                Go to Home
-              </Text>
+              <Button size="sm">Go Home</Button>
             </Link>
-          </View>
+          </Surface>
         </View>
       </Container>
     </>

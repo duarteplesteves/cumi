@@ -1,19 +1,16 @@
-import { ScrollView, Text, View } from "react-native";
+import { Card } from "heroui-native";
+import { View } from "react-native";
+
 import { Container } from "@/components/container";
 
-export default function TabOne() {
+export default function Home() {
   return (
-    <Container>
-      <ScrollView className="flex-1 p-6">
-        <View className="py-8">
-          <Text className="mb-2 font-bold text-3xl text-foreground">
-            Tab One
-          </Text>
-          <Text className="text-lg text-muted-foreground">
-            Explore the first section of your app
-          </Text>
-        </View>
-      </ScrollView>
+    <Container className="p-6">
+      <View className="flex-1 items-center justify-center">
+        <Card className="items-center p-8" variant="secondary">
+          <Card.Title className="mb-2 text-3xl">Tab One</Card.Title>
+        </Card>
+      </View>
     </Container>
   );
 }

@@ -1,28 +1,32 @@
-import { acquisitions, db, neededProducts, products } from "@cumi/db";
-import { and, desc, eq } from "drizzle-orm";
+import { acquisitions, db, eq, neededProducts } from "@cumi/db";
 import { NotFoundError } from "@/utils/errors";
 
 export class AcquisitionService {
   async getAll(householdId: string, limit: number, offset: number) {
-    return await db
-      .select({
-        id: acquisitions.id,
-        productId: acquisitions.productId,
-        householdId: acquisitions.householdId,
-        acquiredById: acquisitions.acquiredById,
-        quantity: acquisitions.quantity,
-        unit: acquisitions.unit,
-        price: acquisitions.price,
-        note: acquisitions.note,
-        acquiredAt: acquisitions.acquiredAt,
-        productName: products.name,
-      })
-      .from(acquisitions)
-      .innerJoin(products, eq(acquisitions.productId, products.id))
-      .where(eq(acquisitions.householdId, householdId))
-      .orderBy(desc(acquisitions.acquiredAt))
-      .limit(limit)
-      .offset(offset);
+    const rows = await db.query.acquisitions.findMany({
+      where: (a, { eq }) => eq(a.householdId, householdId),
+      with: {
+        product: {
+          columns: { name: true },
+        },
+      },
+      orderBy: (a, { desc }) => desc(a.acquiredAt),
+      limit,
+      offset,
+    });
+
+    return rows.map((row) => ({
+      id: row.id,
+      productId: row.productId,
+      householdId: row.householdId,
+      acquiredById: row.acquiredById,
+      quantity: row.quantity,
+      unit: row.unit,
+      price: row.price,
+      note: row.note,
+      acquiredAt: row.acquiredAt,
+      productName: row.product.name,
+    }));
   }
 
   async create(
@@ -38,8 +42,8 @@ export class AcquisitionService {
   ) {
     // Verify product belongs to this household
     const product = await db.query.products.findFirst({
-      where: (p) =>
-        and(eq(p.id, data.productId), eq(p.householdId, householdId)),
+      where: (p, { eq }) =>
+        eq(p.id, data.productId) && eq(p.householdId, householdId),
     });
     if (!product) {
       throw new NotFoundError("Product not found in this household");

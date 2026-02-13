@@ -1,27 +1,22 @@
-import { db, householdMembers, households } from "@cumi/db";
-import { desc, eq } from "drizzle-orm";
+import { db, eq, householdMembers, households } from "@cumi/db";
 
 export class HouseholdService {
   async getAll(userId: string) {
-    return await db
-      .select({
-        id: households.id,
-        name: households.name,
-        createdAt: households.createdAt,
-        updatedAt: households.updatedAt,
-      })
-      .from(households)
-      .innerJoin(
-        householdMembers,
-        eq(households.id, householdMembers.householdId)
-      )
-      .where(eq(householdMembers.userId, userId))
-      .orderBy(desc(households.createdAt));
+    const rows = await db.query.householdMembers.findMany({
+      where: (members, { eq }) => eq(members.userId, userId),
+      columns: {},
+      with: {
+        household: true,
+      },
+      orderBy: (members, { desc }) => desc(members.joinedAt),
+    });
+
+    return rows.map((row) => row.household);
   }
 
   async getById(householdId: string) {
     return await db.query.households.findFirst({
-      where: (h) => eq(h.id, householdId),
+      where: (h, { eq }) => eq(h.id, householdId),
     });
   }
 
